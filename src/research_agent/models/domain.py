@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Any
+
 from pydantic import BaseModel, Field
 
 
@@ -17,39 +19,17 @@ class Paper(BaseModel):
     url: str
 
 
-class LiteratureCluster(BaseModel):
-    name: str
-    summary: str
-    paper_titles: list[str] = Field(default_factory=list)
-
-
-class ResearchSynthesis(BaseModel):
-    clusters: list[LiteratureCluster] = Field(default_factory=list)
-    limitations: list[str] = Field(default_factory=list)
-    open_questions: list[str] = Field(default_factory=list)
-
-
-class Hypothesis(BaseModel):
-    title: str
-    description: str
-    supporting_papers: list[str] = Field(default_factory=list)
-    proposed_experiment: str
-
-
 class Critique(BaseModel):
-    score: float
     novelty: float
     feasibility: float
-    implementation_complexity: float
-    evidentiary_support: float
-    logical_consistency: float
-    overlap_with_existing_work: float
-    concerns: list[str] = Field(default_factory=list)
-    recommendation: str
+    literature_support: float
+    scope_specificity: float
+    overall_score: float
+    comments: str
 
 
-class RepoSpec(BaseModel):
-    name: str
+class ToolCallRecord(BaseModel):
+    tool_name: str
+    arguments: dict[str, Any] = Field(default_factory=dict)
     summary: str
-    modules: list[str] = Field(default_factory=list)
-    deliverables: list[str] = Field(default_factory=list)
+    next_steps: list[str] = Field(default_factory=list)

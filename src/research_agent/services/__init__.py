@@ -1,1 +1,1 @@
-"""Service layer for retrieval, memory, models, and publication."""
+"""Service layer for inference and literature retrieval."""
